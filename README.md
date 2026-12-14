@@ -1,12 +1,24 @@
 # Justt MCP Installation
 
-One-time setup for Justt's Claude plugins. There are two flavors: **Claude Desktop / Cowork / chat** (the desktop app) and **Claude Code** (the CLI) — install whichever you use; both is fine too.
+Set up Justt MCP for Codex, Claude Desktop, Cowork or Claude Code. Run the installer for each client you use.
 
 ## Prerequisites
 
-1. **Install Claude** — the desktop app from https://claude.ai/download, and/or Claude Code from https://claude.com/claude-code.
+1. **Install the client** — [Codex CLI](https://developers.openai.com/codex/cli/), [Claude Desktop](https://claude.ai/download) or [Claude Code](https://claude.com/claude-code).
 2. **Connect to the Justt VPN** — make sure the VPN is active before running the install command.
 3. **Enable VPN DNS** — in the VPN client, go to **Settings → "Use VPN Interface DNS"** and toggle it **on**.
+
+## Install — Codex
+
+On macOS, Linux or WSL, use the terminal where you run Codex. You need a current Codex CLI, Python 3.8+ and Git with read access to Justt’s private skills repository.
+
+```bash
+curl -fsSL https://plugins-api.justt.ai/init/codex | bash
+```
+
+Complete Microsoft sign-in if prompted. The installer checks the connection and enables the Justt skills. Rerun the command to refresh them. Start a new local Codex session, type `/mcp` and check for `justt-mcp`. To verify a read, ask Codex to use the Justt Snowflake skill to run `SELECT 1 AS CONNECTION_CHECK`. Expect one row with the value 1.
+
+If GitHub access fails, make sure Git can read the private repository and rerun the command. For an expired Microsoft session, run `codex mcp login justt-mcp`.
 
 ## Install — Claude Desktop / Cowork
 
@@ -40,9 +52,9 @@ Mac / Linux / WSL. Open a terminal and run:
 curl -fsSL https://plugins-api.justt.ai/init/code | bash
 ```
 
-This registers the `justt-mcp` server, stores your work email in `~/.claude/CLAUDE.md` (so tools know who's calling), and installs all of Justt's skills. The skills come from a private GitHub repo, so you need GitHub access to the AcroCharge org. New to Claude Code or GitHub? See **First time on this Mac?** below.
+This registers the `justt-mcp` server, uses Microsoft sign-in for identity, and installs all of Justt's skills. The skills come from a private GitHub repo, so you need GitHub access to the AcroCharge org. New to Claude Code or GitHub? See **First time on this Mac?** below.
 
-**Not connecting GitHub?** Use the skill-less variant — it sets up the server and your email, but not the skills:
+**Not connecting GitHub?** Use the skill-less variant — it registers the server only:
 
 ```bash
 curl -fsSL https://plugins-api.justt.ai/init/code | bash -s -- --no-skills
@@ -100,7 +112,7 @@ This also applies if you use Claude Code from the **Code tab in the Claude deskt
 
    Then quit and reopen the Claude desktop app (or start a new `claude` session) to pick up the Justt tools.
 
-## After Installation
+## After Claude installation
 
 **Restart Claude** for the changes to take effect:
 
@@ -108,7 +120,7 @@ This also applies if you use Claude Code from the **Code tab in the Claude deskt
 - **Windows** — Close Claude and end the process in Task Manager to make sure it fully stops
 - **Claude Code** — just start a new `claude` session
 
-## Test That It Works
+## Test Claude
 
 Once Claude has restarted, ask it a question that requires one of the Justt MCP tools. For example:
 
