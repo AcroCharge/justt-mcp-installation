@@ -4,7 +4,7 @@ Set up Justt MCP for Claude Desktop, Cowork, Claude Code or Codex. Run the insta
 
 ## Prerequisites
 
-1. **Install the client** — [Claude Desktop](https://claude.ai/download), [Claude Code](https://claude.com/claude-code) or the [Codex CLI](https://developers.openai.com/codex/cli/).
+1. **Install the client** — [Claude Desktop](https://claude.ai/download), [Claude Code](https://claude.com/claude-code), or Codex: the [ChatGPT desktop app](https://chatgpt.com/download) or the [Codex CLI](https://developers.openai.com/codex/cli/).
 2. **Connect to the Justt VPN** — make sure the VPN is active before running the install command.
 3. **Enable VPN DNS** — in the VPN client, go to **Settings → "Use VPN Interface DNS"** and toggle it **on**.
 
@@ -120,20 +120,48 @@ This will exercise the HiBob integration.
 
 ## Install — Codex
 
-On macOS, Linux or WSL, use the terminal where you run Codex. You need a current Codex CLI, Python 3.8+ and GitHub access to Justt's private skills repository (the same access as for Claude Code: send your GitHub username to Dor).
+You can use Codex through the **ChatGPT desktop app** or the **Codex CLI**. Both share the same setup, so you only do this once. The commands below are for macOS, Linux or WSL and need Python 3.8+.
+
+**Only have the ChatGPT desktop app (Mac)?** Run this line first, and run the commands below in the same Terminal window. It lets Terminal use the Codex that comes inside the app:
+
+```bash
+export PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:$PATH"
+```
+
+### With GitHub access
+
+This installs the skills from Justt's private GitHub repository. It's the same access as for Claude Code: send your GitHub username to Dor.
 
 ```bash
 curl -fsSL https://plugins-api.justt.ai/init/codex | bash
 ```
 
-Complete Microsoft sign-in if prompted. The installer enables the Justt skills and then checks the connection. Start a new local Codex session, type `/mcp` and check for `justt-mcp`. To verify a read, ask Codex to use the Justt Snowflake skill to run `SELECT 1 AS CONNECTION_CHECK`. Expect one row with the value 1.
+### Without GitHub access
 
-**Updates:** Codex keeps its own copy of the skills. Rerun the command to get skill updates and newly added skills.
+1. **Ask Dor for the Codex skills.** You'll get a file called `justt-codex-skills.zip`. Save it to your Downloads folder, and don't share it: it contains Justt's access phrase.
+2. **Connect Codex to Justt:**
+
+   ```bash
+   curl -fsSL https://plugins-api.justt.ai/init/codex | bash -s -- --no-skills
+   ```
+
+3. **Add the skills:**
+
+   ```bash
+   mkdir -p ~/.agents/skills && unzip -oq ~/Downloads/justt-codex-skills.zip -d ~/.agents/skills
+   ```
+
+### Check that it works
+
+Complete Microsoft sign-in if prompted. Then quit and reopen the ChatGPT desktop app, or start a new Codex CLI session, and ask Codex to use the Justt Snowflake skill to run `SELECT 1 AS CONNECTION_CHECK`. Expect one row with the value 1. In the CLI you can also type `/mcp` and check for `justt-mcp`.
+
+**Updates:** Codex keeps its own copy of the skills. With GitHub access, rerun the install command to get skill updates and new skills. Without it, ask Dor for the latest zip and repeat step 3.
 
 **If something fails:**
 
-- **GitHub** — the installer uses your GitHub CLI login. Run `gh auth login` (see steps 3 and 4 of **First time on this Mac?** above), then rerun the command.
-- **"could not load the Justt tools"** — the skills are installed; the connection is the problem. Connect the VPN with "Use VPN Interface DNS" on, run `codex mcp login justt-mcp`, then rerun the command.
+- **"Install the Codex CLI first"** — if you use the ChatGPT desktop app, run the `export PATH` line above in the same Terminal window, then rerun the command.
+- **GitHub** — the installer uses your GitHub CLI login. No access? Use **Without GitHub access** above. Otherwise run `gh auth login` (see steps 3 and 4 of **First time on this Mac?** above), then rerun the command.
+- **"could not load the Justt tools"** — the connection is the problem, not the skills. Connect the VPN with "Use VPN Interface DNS" on, run `codex mcp login justt-mcp`, then rerun the command.
 - **Expired Microsoft session** — run `codex mcp login justt-mcp`.
 
 ## Troubleshooting
