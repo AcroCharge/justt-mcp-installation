@@ -18,7 +18,7 @@ Open Terminal and run:
 curl -fsSL https://plugins-api.justt.ai/init/mac | bash
 ```
 
-> **Installed before October 23, 2026? Re-run the command once.** Besides wiring up Claude, it now checks the Node.js that Claude uses for the October 2026 security fix (CVE-2026-111497), upgrades it if needed, and ends with a line like `justt-mcp: node=v26.12.1 patched=yes`. If that line says `patched=no`, see **Troubleshooting** below. The upgrade can take a few minutes; let it finish.
+> **Installed before December 21, 2026? Re-run the command once.** Besides wiring up Claude, it checks that the Node.js Claude uses has the December 2026 security fixes (including CVE-2026-143945, rated critical), upgrades it if needed, and ends with a line like `justt-mcp: node=v26.15.1 patched=yes`. If that line says `patched=no`, see **Troubleshooting** below. The upgrade can take a few minutes; let it finish.
 
 ### Windows
 
@@ -28,7 +28,7 @@ Open PowerShell — press **Win + R**, type `powershell`, and press Enter (or cl
 irm https://plugins-api.justt.ai/init/windows | iex
 ```
 
-> **If the installer asks you to open a new PowerShell window and run the command again, do that.** On a machine without Node.js it installs Node.js first, and it can usually carry on in the same window; when it can't, it says so and stops. The second run is the one that wires `justt-mcp` into Claude. Running the command again is always harmless, and it also checks that the Node.js Claude uses has the October 2026 security fix (CVE-2026-111497), ending with a line like `justt-mcp: node=v24.22.1 patched=yes`.
+> **If the installer asks you to open a new PowerShell window and run the command again, do that.** On a machine without Node.js it installs Node.js first, and it can usually carry on in the same window; when it can't, it says so and stops. The second run is the one that wires `justt-mcp` into Claude. Running the command again is always harmless, and it also checks that the Node.js Claude uses has the latest security fixes (December 2026), ending with a line like `justt-mcp: node=v26.15.1 patched=yes`.
 
 Skills for these surfaces are managed org-wide by the admins — nothing extra to install.
 
